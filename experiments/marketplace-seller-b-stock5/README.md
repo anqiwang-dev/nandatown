@@ -28,7 +28,43 @@ nandatown run experiments/marketplace-seller-b-stock5/marketplace_stock5.yaml # 
 
 ## Results
 
-To be added after the run.
+**Verdict: PASSED.** Every check matched the prediction.
+
+| Check | Prediction | Actual | |
+|---|---|---|---|
+| Discovery | Pass | Passed | ✓ |
+| Negotiation | Pass | Passed | ✓ |
+| Settlement | Pass | Passed | ✓ |
+| Duplicate recognition | Pass | Passed | ✓ |
+| Reputation | Pass | Passed | ✓ |
+| Memory reuse | Pass | Passed | ✓ |
+| Money total | Pass | Passed | ✓ |
+| Privacy | Pass | Passed | ✓ |
+| **Overall** | PASSED | PASSED | ✓ |
+
+- All 65 events are identical to the original run. Only the run ID and the
+  scenario name differ.
+- Final money is also identical: the buyer has 2,820, seller-b has 7,180, and
+  the total is 10,000.
+- The evidence bundle passes `nandatown verify`.
+
+## Investigation
+
+Nothing was mispredicted, but one thing stood out: **seller stock is never
+recorded in the event log.** The only place "stock" appears is the scenario
+name in the first event. Stock only shows up in the trace when a seller
+rejects an order as out of stock, and that never happens here.
+
+So the evidence can't show the one thing that actually changed: seller-b ending
+with 1 widget instead of 6. From the trace alone, stock 5 and stock 10 are
+indistinguishable. Stock only becomes visible once it runs out, as happens when
+it is lowered to 2 or 3 and the second order is rejected.
+
+## What I take from it
+
+Lowering stock has no effect on the run, or on how it is judged, until it drops
+below what the buyer needs (4 widgets). Above that line the change is
+invisible, even in the evidence.
 
 ## Use of AI
 
@@ -37,4 +73,4 @@ Claude:
 - explained how the buyer and sellers decide, from reading the code
 - helped me word my prediction
 - wrote the scenario file and this README
-- ran the experiment
+- ran the experiment and compared it with the original run
