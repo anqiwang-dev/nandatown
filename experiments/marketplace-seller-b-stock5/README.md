@@ -68,9 +68,4 @@ invisible, even in the evidence.
 
 ## Use of AI
 
-I did this with help from Claude (Anthropic's AI model, Claude Opus 5.5).
-Claude:
-- explained how the buyer and sellers decide, from reading the code
-- helped me word my prediction
-- wrote the scenario file and this README
-- ran the experiment and compared it with the original run
+I use AI to make pushes and organize my writings. Claude (Anthropic's AI) also helped choose the setting, wrote the prediction and scenario, ran the experiment and drafted the investigation.
